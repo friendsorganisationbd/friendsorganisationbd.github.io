@@ -55,11 +55,12 @@ while(n=w.nextNode()){
 }
 })();
 
-/* Remove Facebook join button/card (membership form replaces it) */
+/* Remove Facebook join button/card (membership form replaces it) *//* Join box button -> membership form, not Facebook */
 (function(){
 document.querySelectorAll('a').forEach(function(a){
  var t=(a.textContent||'').trim();
- if(t.indexOf('ফেসবুক পেজে মেসেজ করুন')>-1){var c=a.closest('.card');(c||a).remove();}
- else if(t.indexOf('সদস্য হতে মেসেজ করুন')>-1){a.remove();}
+ if(t==='সদস্য হতে চাই'||t.indexOf('সদস্য হতে মেসেজ করুন')>-1){a.href='#join';a.removeAttribute('target');a.removeAttribute('rel');if(t.indexOf('মেসেজ')>-1)a.textContent='সদস্য হতে চাই';}
 });
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){if(n.nodeValue.indexOf('নিবন্ধনের জন্য আমাদের ফেসবুক পেজে মেসেজ করুন')>-1)n.nodeValue=n.nodeValue.split('নিবন্ধনের জন্য আমাদের ফেসবুক পেজে মেসেজ করুন').join('নিবন্ধনের জন্য নিচের সদস্য আবেদন ফর্মটি পূরণ করুন');}
 })();
