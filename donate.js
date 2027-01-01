@@ -64,3 +64,16 @@ document.querySelectorAll('a').forEach(function(a){
 var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
 while(n=w.nextNode()){if(n.nodeValue.indexOf('নিবন্ধনের জন্য আমাদের ফেসবুক পেজে মেসেজ করুন')>-1)n.nodeValue=n.nodeValue.split('নিবন্ধনের জন্য আমাদের ফেসবুক পেজে মেসেজ করুন').join('নিবন্ধনের জন্য নিচের সদস্য আবেদন ফর্মটি পূরণ করুন');}
 })();
+
+/* Member/volunteer buttons -> smooth scroll to membership form */
+(function(){
+var f=document.getElementById('fdoMemberForm');
+if(f){var w=f.closest('.fdo-member')||f;w.id='membership-form';w.style.scrollMarginTop='90px';}
+document.querySelectorAll('a').forEach(function(a){
+ var t=(a.textContent||'').trim();
+ if(t==='সদস্য হতে চাই'||t==='স্বেচ্ছাসেবক হোন'||t.indexOf('সদস্য হতে মেসেজ করুন')>-1){
+  a.href='#membership-form';a.removeAttribute('target');a.removeAttribute('rel');
+  a.addEventListener('click',function(e){var el=document.getElementById('membership-form');if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#membership-form');}});
+ }
+});
+})();
