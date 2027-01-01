@@ -77,3 +77,16 @@ document.querySelectorAll('a').forEach(function(a){
  }
 });
 })();
+
+/* Optional other-skill text field, shown when অন্যান্য checked */
+(function(){
+var form=document.getElementById('fdoMemberForm');if(!form)return;
+var c=form.querySelector('input[name="skill"][value="অন্যান্য"]');if(!c)return;
+var wrap=document.createElement('label');wrap.id='fdoSkillOtherWrap';wrap.style.display='none';wrap.style.marginTop='12px';
+wrap.innerHTML='অন্যান্য দক্ষতা (ঐচ্ছিক)<input type="text" name="skillOther" placeholder="আপনার অন্যান্য দক্ষতা লিখুন">';
+var box=form.querySelector('.fdo-skills');if(box&&box.parentNode)box.parentNode.appendChild(wrap);else form.appendChild(wrap);
+var input=wrap.querySelector('input');
+function t(){wrap.style.display=c.checked?'block':'none';if(!c.checked)input.value='';}
+c.addEventListener('change',t);t();
+document.addEventListener('submit',function(e){if(e.target!==form)return;var val=input.value.trim();if(c.checked&&val){var h=document.createElement('input');h.type='hidden';h.name='skill';h.value='অন্যান্য দক্ষতা: '+val;form.appendChild(h);}},true);
+})();
