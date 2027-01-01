@@ -54,3 +54,12 @@ while(n=w.nextNode()){
  if(n.nodeValue.indexOf('নিবন্ধন ফি ৫০ টাকা')>-1)n.nodeValue=n.nodeValue.split('নিবন্ধন ফি ৫০ টাকা').join('নিবন্ধন ফি ১০৫ টাকা (১০০ + ক্যাশআউট)');
 }
 })();
+
+/* Remove Facebook join button/card (membership form replaces it) */
+(function(){
+document.querySelectorAll('a').forEach(function(a){
+ var t=(a.textContent||'').trim();
+ if(t.indexOf('ফেসবুক পেজে মেসেজ করুন')>-1){var c=a.closest('.card');(c||a).remove();}
+ else if(t.indexOf('সদস্য হতে মেসেজ করুন')>-1){a.remove();}
+});
+})();
