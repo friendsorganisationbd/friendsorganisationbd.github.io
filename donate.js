@@ -46,3 +46,11 @@ document.getElementById('fdoMemberForm').addEventListener('submit',function(e){
  window.location.href='mailto:friendsorganisation.bd@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
 });
 })();
+
+/* Registration fee: ৫০ টাকা -> ১০৫ টাকা (১০০ + ক্যাশআউট) */
+(function(){
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){
+ if(n.nodeValue.indexOf('নিবন্ধন ফি ৫০ টাকা')>-1)n.nodeValue=n.nodeValue.split('নিবন্ধন ফি ৫০ টাকা').join('নিবন্ধন ফি ১০৫ টাকা (১০০ + ক্যাশআউট)');
+}
+})();
